@@ -1,108 +1,14 @@
-# Navigate to your repository
-cd ~/istefka.github.io
-
-# Delete the old file
-rm index.html
-
-# Create the proper HTML file
-cat > index.html << 'EOF'
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">
-    <title>Security Test - Happeo Subdomain Takeover</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 0;
-            padding: 20px;
-        }
-        .card {
-            background: white;
-            border-radius: 20px;
-            padding: 40px;
-            max-width: 700px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-        }
-        h1 { color: #dc3545; }
-        .domain {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 10px;
-            font-family: monospace;
-            text-align: center;
-            margin: 20px 0;
-            word-break: break-all;
-        }
-        .success {
-            background: #d4edda;
-            color: #155724;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 20px 0;
-        }
-        button {
-            background: #dc3545;
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-        button:hover {
-            background: #c82333;
-        }
-        .footer {
-            margin-top: 30px;
-            font-size: 12px;
-            color: #666;
-            text-align: center;
-        }
-    </style>
+    <title>Happeo Click Tracking - Subdomain Takeover</title>
+    <style>body{font-family:Arial;text-align:center;margin-top:50px;background:#f0f0f0;}</style>
 </head>
 <body>
-    <div class="card">
-        <h1>⚠️ Security Vulnerability Confirmed</h1>
-        <p>This page is running under:</p>
-        <div class="domain">https://click.happeo.com</div>
-        <div class="success">
-            ✅ SUBDOMAIN TAKEOVER SUCCESSFUL<br>
-            This subdomain is now controlled by an external user.
-        </div>
-        <h2>Technical Details:</h2>
-        <ul>
-            <li><strong>DNS Record:</strong> click.happeo.com → istefka.github.io</li>
-            <li><strong>Impact:</strong> Phishing attacks, session theft, XSS attacks</li>
-            <li><strong>Any GitHub user</strong> can claim this subdomain</li>
-        </ul>
-        <button onclick="alert('⚠️ XSS DEMONSTRATION\n\nJavaScript can run under happeo.com!\n\nAn attacker could steal your cookies, passwords, and session tokens!')">
-            Test JavaScript Execution
-        </button>
-        <div class="footer">
-            This is a security test as part of Happeo's Bug Bounty Program.<br>
-            No malicious actions were taken. Reported responsibly.
-        </div>
-    </div>
-    <script>
-        console.log("=== SUBDOMAIN TAKEOVER DEMONSTRATION ===");
-        console.log("Domain:", window.location.hostname);
-        console.log("This proves full control over:", window.location.origin);
-        console.log("An attacker could host phishing pages here!");
-    </script>
+    <h1>✅ Subdomain Takeover Successful!</h1>
+    <h2>click.happeo.com is now controlled by me</h2>
+    <p>This proves Happeo has a dangling CNAME pointing to my GitHub Pages.</p>
+    <p><strong>Bug Bounty PoC for Happeo</strong></p>
+    <p>Reported by: yourname</p>
 </body>
 </html>
-EOF
-
-# Check the file size (should be much larger now)
-ls -la index.html
-
-# Add, commit, and push
-git add index.html
-git commit -m "Add proper HTML page for subdomain takeover PoC"
-git push origin main
