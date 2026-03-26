@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Security Test - Happeo Subdomain Takeover</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #dc3545; }
+        .domain {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: monospace;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>⚠️ Security Vulnerability Confirmed</h1>
+        <p>This page is running under:</p>
+        <div class="domain">https://click.happeo.com</div>
+        <div class="success">
+            ✅ SUBDOMAIN TAKEOVER SUCCESSFUL<br>
+            This subdomain is now controlled by an external user.
+        </div>
+        <h2>Technical Details:</h2>
+        <ul>
+            <li>DNS: click.happeo.com → istefka.github.io</li>
+            <li>Impact: Phishing, session theft, XSS attacks</li>
+        </ul>
+        <button onclick="alert('XSS works under happeo.com!')">
+            Test JavaScript
+        </button>
+        <p style="font-size:12px; margin-top:20px;">Security test - Responsible disclosure to Happeo</p>
+    </div>
+</body>
+</html>
